@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./css/enhancements.css">
 <script src="./script.js" defer></script>
 <title>আপনার জিজ্ঞাসা | তাযকিয়াহ</title><meta name="description" content="কুরআন, সুন্নাহ ও ইসলামী জ্ঞানচর্চার বাংলা পাঠভুবন।"></head><body data-page="questions">
 <div class="top-strip"><div class="container top-strip-inner"><span>ইলম • আমল • আত্মশুদ্ধি</span><span>কুরআন ও সুন্নাহর আলোকে নির্ভরযোগ্য জ্ঞানচর্চা</span></div></div>
@@ -29,18 +29,18 @@
   </div>
   <div class="nav-shell">
     <nav class="container primary-nav" id="primaryNav" aria-label="প্রধান নেভিগেশন">
-      <a href="./index.html" data-page="home">মূলপাতা</a>
-      <a href="./issues.html" data-page="issues">সকল সংখ্যা</a>
-      <a href="./categories.html" data-page="categories">বিভাগ</a>
-      <a href="./authors.html" data-page="authors">লেখকবৃন্দ</a>
-      <a href="./questions.html" data-page="questions">আপনার জিজ্ঞাসা</a>
-      <a href="./about.html" data-page="about">পরিচিতি</a>
-      <a href="./contact.html" data-page="contact">যোগাযোগ</a>
-    </nav>
+<a href="./index.html" data-page="home">হোম</a>
+<a href="./masala.html" data-page="masala">মাসআলা</a>
+<a href="./dua.html" data-page="dua">দোয়া</a>
+<a href="./library.html" data-page="articles">প্রবন্ধ</a>
+<a href="./questions.html" data-page="questions">আপনাট জিজ্ঞাসা</a>
+<a href="./about.html" data-page="about">আমাদের সম্পর্কে</a>
+<a href="./contact.html" data-page="contact">যোগাযোগ</a>
+</nav>
   </div>
 </header><main>
 <section class="page-banner"><div class="container"><div class="breadcrumbs"><a href="./index.html">মূলপাতা</a><span>/</span>আপনার জিজ্ঞাসা</div><span class="eyebrow">প্রশ্নোত্তর</span><h1>আপনি যা জানতে চেয়েছেন</h1><p>সাধারণ প্রশ্নের শিক্ষামূলক আলোচনা। ব্যক্তিগত মাসআলা বা ফতোয়ার জন্য যোগ্য আলেমের শরণাপন্ন হোন।</p></div></section>
-<section class="container page-content"><div class="question-layout"><div><div class="section-heading"><div><span class="eyebrow">নির্বাচিত জিজ্ঞাসা</span><h2>প্রশ্ন ও সংক্ষিপ্ত আলোচনা</h2></div></div><div id="questionDirectory" class="question-list"></div></div><aside class="question-aside"><h3>প্রশ্ন করার আগে</h3><p>প্রশ্নের বিষয়, পরিস্থিতি এবং প্রাসঙ্গিক তথ্য স্পষ্টভাবে উল্লেখ করুন। জটিল বা ব্যক্তিগত মাসআলায় সরাসরি নির্ভরযোগ্য আলেমের পরামর্শ নিন।</p><a class="btn btn-dark" href="./contact.html">প্রশ্ন পাঠানোর নিয়ম</a></aside></div></section></main>
+<section class="container page-content"><div class="question-layout"><div><div class="section-heading"><div><span class="eyebrow">নির্বাচিত জিজ্ঞাসা</span><h2>প্রশ্ন ও সংক্ষিপ্ত আলোচনা</h2></div></div><label class="sr-only" for="questionSearch">প্রশ্ন খুঁজুন</label><input id="questionSearch" class="question-search" type="search" placeholder="প্রশ্নের বিষয় দিয়ে খুঁজুন…"><div id="questionDirectory" class="question-list"></div></div><aside class="question-aside"><h3>প্রশ্ন করার আগে</h3><p>প্রশ্নের বিষয়, পরিস্থিতি এবং প্রাসঙ্গিক তথ্য স্পষ্টভাবে উল্লেখ করুন। জটিল বা ব্যক্তিগত মাসআলায় সরাসরি নির্ভরযোগ্য আলেমের পরামর্শ নিন।</p><a class="btn btn-dark" href="./contact.html">প্রশ্ন পাঠানোর নিয়ম</a></aside></div><section class="question-submit-panel"><span class="eyebrow">আপনার জিজ্ঞাসা</span><h2>প্রশ্ন জমা দেওয়ার অনুশীলন ফর্ম</h2><p>এটি আপাতত ব্রাউজারভিত্তিক ডেমো। ব্যাকএন্ড যুক্ত না হওয়া পর্যন্ত প্রশ্ন কোনো আলেম বা প্রশাসকের কাছে পৌঁছাবে না।</p><form id="questionForm" novalidate><div class="question-form-grid"><label>আপনার নাম (ঐচ্ছিক)<input name="name" maxlength="80" placeholder="নাম"></label><label>ইমেইল বা যোগাযোগ (ঐচ্ছিক)<input name="contact" maxlength="120" placeholder="যোগাযোগের মাধ্যম"></label><label>প্রশ্নের বিভাগ<select name="category" required><option value="">নির্বাচন করুন</option><option>ইবাদত</option><option>পবিত্রতা</option><option>পরিবার</option><option>লেনদেন</option><option>আকাইদ</option><option>অন্যান্য</option></select></label><label>প্রশ্নের শিরোনাম<input name="title" required minlength="5" maxlength="140" placeholder="সংক্ষেপে প্রশ্ন লিখুন"></label><label class="full">বিস্তারিত প্রশ্ন<textarea name="details" required minlength="20" maxlength="3000" rows="6" placeholder="প্রাসঙ্গিক পরিস্থিতি ও বিস্তারিত লিখুন"></textarea><small>সর্বোচ্চ ৩০০০ অক্ষর</small></label><label class="privacy-consent full"><input name="consent" type="checkbox" required> আমার দেওয়া তথ্য এই ডেমো ফর্মে যাচাইয়ের জন্য ব্যবহার হতে পারে—আমি বুঝেছি যে এটি এখনো সার্ভারে জমা হয় না।</label></div><button class="btn btn-dark" type="submit">প্রশ্ন যাচাই করুন</button><p id="questionFeedback" class="form-feedback" aria-live="polite"></p></form></section></section></main>
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand-block">
