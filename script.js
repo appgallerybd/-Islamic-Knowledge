@@ -111,7 +111,7 @@ if(themeToggle){
  if(localStorage.getItem('tazkiyah-theme')==='dark')document.body.classList.add('dark');paint();
 }
 const menuToggle=$('#menuToggle'),primaryNav=$('#primaryNav');
-if(menuToggle&&primaryNav){menuToggle.addEventListener('click',()=>{primaryNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',primaryNav.classList.contains('open')?'true':'false');});primaryNav.addEventListener('click',e=>{if(e.target.closest('a')){primaryNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}});const current=primaryNav.querySelector('[data-page="'+document.body.dataset.page+'"]');if(current)current.classList.add('current');}
+if(menuToggle&&primaryNav){menuToggle.addEventListener('click',()=>{primaryNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',primaryNav.classList.contains('open')?'true':'false');});primaryNav.addEventListener('click',e=>{if(e.target.closest('a')){primaryNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}});const current=primaryNav.querySelector('[data-page="'+document.body.dataset.page+'"]');if(current){current.classList.add('current');current.setAttribute('aria-current','page');}const savedLink=document.querySelector('.header-saved');if(savedLink&&document.body.dataset.page==='saved')savedLink.setAttribute('aria-current','page');}
 const articleSearch=$('#articleSearch');if(articleSearch)articleSearch.addEventListener('input',e=>{searchTerm=e.target.value;renderLibrary();});
 const modalClose=$('#modalClose');if(modalClose)modalClose.addEventListener('click',closeArticleModal);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArticleModal();});
