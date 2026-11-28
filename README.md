@@ -1,33 +1,31 @@
 # তাযকিয়াহ — Islamic Knowledge
 
-একটি বাংলা ইসলামী জ্ঞানচর্চার multi-page static website। পত্রিকা ও সম্পাদকীয় পাঠাগারের পরিচ্ছন্ন বিন্যাস থেকে অনুপ্রাণিত নিজস্ব ভিজ্যুয়াল ডিজাইন।
+বাংলা ইসলামী জ্ঞানচর্চার একটি multi-page static website। ইসলামী সাময়িকী ও সম্পাদকীয় পাঠাগারের প্রচলিত তথ্য-স্থাপত্য থেকে অনুপ্রাণিত: সংখ্যা/আর্কাইভ, বিষয়ভিত্তিক বিভাগ, লেখক/সম্পাদকীয় বিভাগ, প্রশ্নোত্তর, নির্বাচিত ও সাম্প্রতিক প্রবন্ধ। নাম, লেখা ও ভিজ্যুয়াল পরিচয় স্বতন্ত্র।
 
 ## পেজ
-- `index.html` — মূলপাতা, নির্বাচিত ও সাম্প্রতিক প্রবন্ধ
+- `index.html` — মূলপাতা: নির্বাচিত ও সাম্প্রতিক প্রবন্ধ, বিভাগ, প্রশ্নোত্তর ও পাঠসংকলন
+- `issues.html` — সকল সংখ্যা ও বিশেষ সংকলন
 - `categories.html` — বিষয়ভিত্তিক বিভাগ
-- `library.html` — সার্চ, বিভাগ ফিল্টার ও প্রবন্ধ পাঠ
+- `library.html` — সকল প্রবন্ধ, অনুসন্ধান ও ফিল্টার
+- `authors.html` — লেখক ও সম্পাদকীয় বিভাগ
+- `questions.html` — আপনার জিজ্ঞাসা
+- `article.html?id=...` — বিস্তারিত প্রবন্ধ
 - `about.html` — পরিচিতি ও সম্পাদকীয় নীতিমালা
+- `contact.html` — যোগাযোগের নমুনা ফর্ম
 
 ## প্রযুক্তি
-HTML5, CSS3, Vanilla JavaScript, SolaimanLipi webfont, Amiri Arabic font. কোনো React, npm বা build step প্রয়োজন নেই।
+HTML5, CSS3, Vanilla JavaScript. কোনো React, npm package বা build step নেই। বাংলা টাইপোগ্রাফির জন্য SolaimanLipi webfont এবং আরবি লেখার জন্য Amiri ব্যবহৃত।
 
 ## GitHub Pages
-Repository Settings → Pages → Deploy from a branch → main → /(root) নির্বাচন করুন। Build command নেই। প্রতিটি পেজ ও asset root-relative নয়, relative path ব্যবহার করে; তাই GitHub project Pages path-এও কাজ করবে।
+Settings → Pages → Deploy from a branch → `main` → `/(root)` নির্বাচন করুন। এই সাইটে CSS, JavaScript ও পেজ লিংকগুলো relative path ব্যবহার করে; তাই repository project path-এও কাজ করবে।
 
 ## ফিচার
-Responsive desktop/tablet/mobile layouts, category cards, featured articles, article search/filter, bookmark (localStorage), dark mode, article modal.
+- Desktop-first responsive editorial layout
+- Responsive navigation ও active page state
+- বিষয়ভিত্তিক বিভাগ, সার্চ ও ফিল্টার
+- Bookmark ও Dark/Light mode (localStorage)
+- প্রবন্ধের আলাদা detail page
+- প্রশ্নোত্তর, আর্কাইভ, লেখক বিভাগ ও যোগাযোগ পেজ
 
-## সম্পাদকীয় সতর্কতা
-বর্তমান নিবন্ধগুলো ডেমো কনটেন্ট। প্রকাশের আগে হাদিসের আরবি মূল পাঠ, নির্ভরযোগ্য সূত্র, তাহকিক এবং যোগ্য আলেমের পর্যালোচনা যুক্ত করতে হবে। ডেমো লেখা ফতোয়া নয়।
-
-
-## Editorial structure (research-informed)
-The information architecture takes inspiration from established Bengali Islamic magazine patterns: monthly issue archives, editorial sections, thematic topics, author listings, reader questions, and an editorial policy. This is an original implementation and visual identity; it does not copy AlKawsar's branding or articles.
-
-### Additional pages
-- `issues.html` — issue/archive landing page (sample entries; real publications not yet linked)
-- `authors.html` — author directory structure (placeholder profiles pending verified data)
-- `questions.html` — reader question categories and responsible fatwa guidance
-
-### Content integrity
-Sample article copy and archive entries are explicitly placeholders. Do not publish them as verified fatwas, hadith research, or actual magazine issues. Add verified Arabic source text, takhrij, bibliographic references, named reviewer, publication date and correction history before publication.
+## Editorial note
+বর্তমান প্রবন্ধ, প্রশ্নোত্তর ও সংকলনগুলো demo content। হাদিস, ফিকহি মাসআলা, আকিদা ও ইতিহাসের বিষয় প্রকাশের আগে আরবি মূল পাঠ, নির্ভরযোগ্য সূত্র, সংস্করণ/পৃষ্ঠা/হাদিস নম্বর এবং যোগ্য আলেমের পর্যালোচনা যুক্ত করতে হবে। ডেমো লেখা ফতোয়া নয়।
