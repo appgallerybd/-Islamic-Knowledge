@@ -51,10 +51,12 @@ python -m http.server 8000
 
 ## কনটেন্ট সম্পাদনা
 
+- `data/site-data.js` — প্রবন্ধ, বিভাগ, লেখক ও আর্কাইভ ডেটা
+- `data/questions-data.js` — সাধারণ প্রশ্নোত্তরের নমুনা ডেটা
 - `data/masala-data.js` — মাসআলা ডেটা ও verification status
 - `data/dua-data.js` — দোয়ার আরবি পাঠ, উচ্চারণ, অর্থ, সূত্র ও status
 - `js/knowledge.js` — মাসআলা/দোয়া অনুসন্ধান, render, details, copy ও bookmark আচরণ
-- `script.js` — বিদ্যমান প্রবন্ধ, বিভাগ, প্রশ্নোত্তর, নেভিগেশন, theme ও article bookmark logic
+- `script.js` — নেভিগেশন, theme, search, article rendering ও bookmark logic
 
 নতুন কনটেন্টে স্থায়ী unique `id`, category, source এবং verification status যোগ করুন। UI-তে content injection করার সময় escaping বজায় রাখুন।
 
