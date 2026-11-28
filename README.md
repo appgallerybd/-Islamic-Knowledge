@@ -11,7 +11,12 @@
 - বিষয়ভিত্তিক category filter এবং search
 - Bookmark ও theme preference localStorage-এ সংরক্ষণ
 - Article details modal
-- বাংলা Hind Siliguri এবং আরবি Amiri font
+- বাংলা SolaimanLipi webfont (একই webfont mobile ও desktop-এ লোড হয়) এবং আরবি Amiri font
+
+## Typography / Font
+- SolaimanLipi webfont CSS CDN থেকে লোড হয়; Android, iPhone, Windows ও macOS browser-এ একই font family ব্যবহারের জন্য সেট করা হয়েছে।
+- Font লোড হতে internet connection প্রয়োজন; CDN সাময়িক unavailable হলে browser fallback font দেখাবে।
+- Arabic calligraphy/Arabic text-এর জন্য Amiri রাখা হয়েছে।
 
 ## Vercel deployment
 Project Settings-এ:
