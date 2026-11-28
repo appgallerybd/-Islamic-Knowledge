@@ -22,7 +22,7 @@ let searchTerm='';
 let saved=storageGet('tazkiyah-saved',[]);if(!Array.isArray(saved))saved=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function articleCard(a,i,variant='feature'){
- return '<article class="'+(variant==='feature'?'feature-card':'library-card')+'"><div class="card-topline"><span class="article-tag">'+esc(a.category)+'</span><button class="save-button '+(saved.includes(a.id)?'saved':'')+'" data-save="'+esc(a.id)+'" aria-label="সংরক্ষণ">'+(saved.includes(a.id)?'▣':'▢')+'</button></div><span class="card-index">'+String(i+1).padStart(2,'0')+'</span><h3><a href="./article.html?id='+encodeURIComponent(a.id)+'">'+esc(a.title)+'</a></h3><p>'+esc(a.excerpt)+'</p><div class="card-meta"><span>'+esc(a.reading)+' পাঠ</span><a href="./article.html?id='+encodeURIComponent(a.id)+'">বিস্তারিত পড়ুন ←</a></div></article>';
+ return '<article class="'+(variant==='feature'?'feature-card':'library-card')+'"><div class="card-topline"><span class="article-tag">'+esc(a.category)+'</span><span class="status-label">'+esc(a.status||"Draft")+'</span><button class="save-button '+(saved.includes(a.id)?'saved':'')+'" data-save="'+esc(a.id)+'" aria-label="সংরক্ষণ">'+(saved.includes(a.id)?'▣':'▢')+'</button></div><span class="card-index">'+String(i+1).padStart(2,'0')+'</span><h3><a href="./article.html?id='+encodeURIComponent(a.id)+'">'+esc(a.title)+'</a></h3><p>'+esc(a.excerpt)+'</p><div class="card-meta"><span>'+esc(a.reading)+' পাঠ</span><a href="./article.html?id='+encodeURIComponent(a.id)+'">বিস্তারিত পড়ুন ←</a></div></article>';
 }
 function renderCategoryLinks(target,compact=false){
  const el=$(target);if(!el)return;
@@ -30,7 +30,7 @@ function renderCategoryLinks(target,compact=false){
 }
 function renderHome(){
  const featured=$('#featuredArticles');if(featured)featured.innerHTML=ARTICLES.filter(a=>a.featured).slice(0,4).map((a,i)=>articleCard(a,i,'feature')).join('');
- const latest=$('#latestArticles');if(latest)latest.innerHTML=ARTICLES.slice(0,8).map((a,i)=>'<article class="latest-row"><span class="latest-number">'+String(i+1).padStart(2,'0')+'</span><div class="latest-content"><span class="article-tag">'+a.category+'</span><h3><a href="./article.html?id='+a.id+'">'+a.title+'</a></h3><p>'+a.excerpt+'</p><small>'+a.author+' · '+a.reading+' পাঠ</small></div><a class="latest-read" href="./article.html?id='+a.id+'">পড়ুন ←</a></article>').join('');
+ const latest=$('#latestArticles');if(latest)latest.innerHTML=ARTICLES.slice(0,8).map((a,i)=>'<article class="latest-row"><span class="latest-number">'+String(i+1).padStart(2,'0')+'</span><div class="latest-content"><span class="article-tag">'+esc(a.category)+'</span><span class="status-label">'+esc(a.status||"Draft")+'</span><h3><a href="./article.html?id='+a.id+'">'+a.title+'</a></h3><p>'+a.excerpt+'</p><small>'+a.author+' · '+a.reading+' পাঠ</small></div><a class="latest-read" href="./article.html?id='+a.id+'">পড়ুন ←</a></article>').join('');
  const q=$('#homeQuestions');if(q)q.innerHTML=QUESTIONS.slice(0,2).map(x=>'<article class="question-preview-card"><b>'+x.q+'</b><p>'+x.a+'</p></article>').join('');
  renderCategoryLinks('#homeCategories',true);
  const topics=$('#topicGrid');if(topics)topics.innerHTML=CATEGORIES.slice(0,8).map(c=>'<a class="topic-card" href="./library.html?cat='+c.id+'"><span class="category-symbol">'+categoryIcon(c.id)+'</span><b>'+c.name+'</b><small>'+c.desc+'</small></a>').join('');
@@ -52,7 +52,7 @@ function renderArticleDetail(){
  const a=ARTICLES.find(x=>x.id===id)||ARTICLES[0];
  const cat=$('#detailCategory'),title=$('#detailTitle'),excerpt=$('#detailExcerpt'),meta=$('#detailMeta'),body=$('#detailBody');
  if(cat)cat.textContent=a.category;if(title)title.textContent=a.title;if(excerpt)excerpt.textContent=a.excerpt;
- if(meta)meta.textContent=a.author+'　 ·　 '+a.date+'　 ·　 পাঠ সময় '+a.reading;
+ if(meta)meta.textContent=a.author+'　 ·　 '+a.date+'　 ·　 পাঠ সময় '+a.reading+'　 ·　 অবস্থা: '+(a.status||'Draft');
  if(body)body.innerHTML=a.body.map((p,i)=>'<p>'+esc(p)+'</p>').join('')+(a.source?'<blockquote>সূত্র/সম্পর্কিত দলিল: '+esc(a.source)+'</blockquote>':'');
  const related=$('#relatedArticles');if(related)related.innerHTML=ARTICLES.filter(x=>x.id!==a.id).slice(0,5).map(x=>'<a class="related-link" href="./article.html?id='+x.id+'">'+esc(x.title)+'</a>').join('');
  const detailSave=$('#detailSave');if(detailSave){detailSave.dataset.save=a.id;detailSave.classList.toggle('saved',saved.includes(a.id));detailSave.textContent=saved.includes(a.id)?'সংরক্ষিত হয়েছে':'প্রবন্ধ সংরক্ষণ';}
