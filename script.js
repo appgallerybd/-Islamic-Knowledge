@@ -1,3 +1,14 @@
+const CATEGORY_ICONS={
+ quran:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M9 7h6"/></svg>',
+ hadith:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>',
+ aqidah:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>',
+ fiqh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-4 8h8L7 7Zm10 0-4 8h8l-4-8ZM8 21h8"/></svg>',
+ seerah:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4-3 7-7 7-11a4 4 0 0 0-7-2 4 4 0 0 0-7 2c0 4 3 8 7 11Z"/><path d="M12 8v8m-3-4h6"/></svg>',
+ history:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8h14v13M3 8l9-5 9 5M9 11v6m6-6v6"/></svg>',
+ tazkiyah:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>',
+ students:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg>'
+};
+function categoryIcon(id){return CATEGORY_ICONS[id]||'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>';}
 const CATEGORIES=[
  {id:'quran',name:'আল-কুরআন',desc:'তাফসির, তিলাওয়াত ও কুরআন শিক্ষা',symbol:'۞'},
  {id:'hadith',name:'হাদিস ও সুন্নাহ',desc:'হাদিস, শরহ ও সুন্নাহর শিক্ষা',symbol:'▤'},
@@ -47,17 +58,17 @@ function articleCard(a,i,variant='feature'){
 }
 function renderCategoryLinks(target,compact=false){
  const el=$(target);if(!el)return;
- el.innerHTML=CATEGORIES.map(c=>'<a class="'+(compact?'side-category':'category-link')+'" href="./library.html?cat='+c.id+'"><span class="'+(compact?'category-symbol':'category-symbol')+'">'+c.symbol+'</span><span class="'+(compact?'side-category-text':'category-copy')+'"><b>'+c.name+'</b><small>'+c.desc+'</small></span><i class="'+(compact?'side-category-arrow':'category-arrow')+'">↗</i></a>').join('');
+ el.innerHTML=CATEGORIES.map(c=>'<a class="'+(compact?'side-category':'category-link')+'" href="./library.html?cat='+c.id+'"><span class="'+(compact?'category-symbol':'category-symbol')+'">'+categoryIcon(c.id)+'</span><span class="'+(compact?'side-category-text':'category-copy')+'"><b>'+c.name+'</b><small>'+c.desc+'</small></span><i class="'+(compact?'side-category-arrow':'category-arrow')+'">↗</i></a>').join('');
 }
 function renderHome(){
  const featured=$('#featuredArticles');if(featured)featured.innerHTML=ARTICLES.filter(a=>a.featured).slice(0,4).map((a,i)=>articleCard(a,i,'feature')).join('');
  const latest=$('#latestArticles');if(latest)latest.innerHTML=ARTICLES.slice(0,8).map((a,i)=>'<article class="latest-row"><span class="latest-number">'+String(i+1).padStart(2,'0')+'</span><div class="latest-content"><span class="article-tag">'+a.category+'</span><h3><a href="./article.html?id='+a.id+'">'+a.title+'</a></h3><p>'+a.excerpt+'</p><small>'+a.author+' · '+a.reading+' পাঠ</small></div><a class="latest-read" href="./article.html?id='+a.id+'">পড়ুন ←</a></article>').join('');
  const q=$('#homeQuestions');if(q)q.innerHTML=QUESTIONS.slice(0,2).map(x=>'<article class="question-preview-card"><b>'+x.q+'</b><p>'+x.a+'</p></article>').join('');
  renderCategoryLinks('#homeCategories',true);
- const topics=$('#topicGrid');if(topics)topics.innerHTML=CATEGORIES.slice(0,8).map(c=>'<a class="topic-card" href="./library.html?cat='+c.id+'"><span class="category-symbol">'+c.symbol+'</span><b>'+c.name+'</b><small>'+c.desc+'</small></a>').join('');
+ const topics=$('#topicGrid');if(topics)topics.innerHTML=CATEGORIES.slice(0,8).map(c=>'<a class="topic-card" href="./library.html?cat='+c.id+'"><span class="category-symbol">'+categoryIcon(c.id)+'</span><b>'+c.name+'</b><small>'+c.desc+'</small></a>').join('');
  const shelf=$('#homeIssues');if(shelf)shelf.innerHTML=ISSUES.slice(0,4).map((v,i)=>'<a class="issue-tile" href="./issues.html"><div class="issue-mini-cover"><span>'+v.mark+'</span><b>'+v.title+'</b><small>تَزْكِيَة</small></div><h3>'+v.label+'</h3><p>'+v.desc+'</p></a>').join('');
 }
-function renderCategoriesPage(){const el=$('#categoryDirectory');if(!el)return;el.innerHTML=CATEGORIES.map(c=>'<a class="category-link" href="./library.html?cat='+c.id+'"><span class="category-symbol">'+c.symbol+'</span><span class="category-copy"><b>'+c.name+'</b><small>'+c.desc+'</small></span><i>↗</i></a>').join('');}
+function renderCategoriesPage(){const el=$('#categoryDirectory');if(!el)return;el.innerHTML=CATEGORIES.map(c=>'<a class="category-link" href="./library.html?cat='+c.id+'"><span class="category-symbol">'+categoryIcon(c.id)+'</span><span class="category-copy"><b>'+c.name+'</b><small>'+c.desc+'</small></span><i>↗</i></a>').join('');}
 function renderLibrary(){
  const list=ARTICLES.map((a,i)=>({a,i})).filter(({a})=>(activeCategory==='all'||a.cat===activeCategory)&&(a.title+' '+a.excerpt+' '+a.category+' '+a.author).toLowerCase().includes(searchTerm.toLowerCase()));
  const el=$('#libraryArticles');if(el)el.innerHTML=list.map(({a,i})=>articleCard(a,i,'library')).join('');
