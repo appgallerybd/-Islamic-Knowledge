@@ -79,6 +79,7 @@ function renderIssues(){const el=$('#issueDirectory');if(!el)return;el.innerHTML
 function renderAuthors(){const el=$('#authorDirectory');if(!el)return;el.innerHTML=AUTHORS.map(a=>'<article class="author-card"><span class="author-mark">'+a.mark+'</span><h3>'+a.name+'</h3><p>'+a.desc+'</p></article>').join('');}
 function renderQuestions(){const el=$('#questionDirectory');if(!el)return;el.innerHTML=QUESTIONS.map((q,i)=>'<article class="question-item"><span class="article-tag">প্রশ্ন '+String(i+1).padStart(2,'0')+'</span><h3>'+q.q+'</h3><p>'+q.a+'</p></article>').join('');}
 function renderArticleDetail(){
+ if(!$('#detailTitle'))return;
  const id=new URLSearchParams(location.search).get('id')||ARTICLES[0].id;
  const a=ARTICLES.find(x=>x.id===id)||ARTICLES[0];
  const cat=$('#detailCategory'),title=$('#detailTitle'),excerpt=$('#detailExcerpt'),meta=$('#detailMeta'),body=$('#detailBody');
