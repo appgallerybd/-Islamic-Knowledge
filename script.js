@@ -51,7 +51,7 @@ const ISSUES=[
 const $=s=>document.querySelector(s);
 let activeCategory=new URLSearchParams(location.search).get('cat')||'all';
 let searchTerm='';
-let saved=JSON.parse(localStorage.getItem('tazkiyah-saved')||'[]');
+let saved=[];try{saved=JSON.parse(localStorage.getItem('tazkiyah-saved')||'[]');if(!Array.isArray(saved))saved=[];}catch(error){saved=[];}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function articleCard(a,i,variant='feature'){
  return '<article class="'+(variant==='feature'?'feature-card':'library-card')+'"><div class="card-topline"><span class="article-tag">'+esc(a.category)+'</span><button class="save-button '+(saved.includes(a.id)?'saved':'')+'" data-save="'+esc(a.id)+'" aria-label="সংরক্ষণ">'+(saved.includes(a.id)?'▣':'▢')+'</button></div><span class="card-index">'+String(i+1).padStart(2,'0')+'</span><h3><a href="./article.html?id='+encodeURIComponent(a.id)+'">'+esc(a.title)+'</a></h3><p>'+esc(a.excerpt)+'</p><div class="card-meta"><span>'+esc(a.reading)+' পাঠ</span><a href="./article.html?id='+encodeURIComponent(a.id)+'">বিস্তারিত পড়ুন ←</a></div></article>';
@@ -87,13 +87,15 @@ function renderArticleDetail(){
  if(meta)meta.textContent=a.author+'　 ·　 '+a.date+'　 ·　 পাঠ সময় '+a.reading;
  if(body)body.innerHTML=a.body.map((p,i)=>'<p>'+esc(p)+'</p>').join('')+(a.source?'<blockquote>সূত্র/সম্পর্কিত দলিল: '+esc(a.source)+'</blockquote>':'');
  const related=$('#relatedArticles');if(related)related.innerHTML=ARTICLES.filter(x=>x.id!==a.id).slice(0,5).map(x=>'<a class="related-link" href="./article.html?id='+x.id+'">'+esc(x.title)+'</a>').join('');
+ const detailSave=$('#detailSave');if(detailSave){detailSave.dataset.save=a.id;detailSave.classList.toggle('saved',saved.includes(a.id));detailSave.textContent=saved.includes(a.id)?'সংরক্ষিত হয়েছে':'প্রবন্ধ সংরক্ষণ';}
  document.title=a.title+' | তাযকিয়াহ';
 }
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-category]'),s=e.target.closest('[data-save]'),modalClose=e.target.closest('[data-modal-close]');
  if(c){activeCategory=c.dataset.category;renderLibrary();}
- if(s){const id=s.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('tazkiyah-saved',JSON.stringify(saved));renderHome();renderLibrary();}
+ if(s){const id=s.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('tazkiyah-saved',JSON.stringify(saved));renderHome();renderLibrary();renderSavedPage();renderArticleDetail();}
  if(modalClose)closeArticleModal();
+ const clearSaved=e.target.closest('[data-clear-saved]');if(clearSaved){saved=[];localStorage.setItem('tazkiyah-saved','[]');renderSavedPage();renderHome();renderLibrary();renderArticleDetail();}
 });
 function openArticleModal(id){
  const a=ARTICLES.find(x=>x.id===id),m=$('#articleModal');if(!a||!m)return;
@@ -115,4 +117,5 @@ const modalClose=$('#modalClose');if(modalClose)modalClose.addEventListener('cli
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArticleModal();});
 const contactForm=$('#contactForm');if(contactForm)contactForm.addEventListener('submit',e=>{e.preventDefault();$('#formFeedback').textContent='এটি প্রদর্শনী ফর্ম—বার্তা পাঠানো হয়নি। বাস্তব ইমেইল/সার্ভার সংযোগ প্রয়োজন।';});
 const year=$('#currentYear');if(year)year.textContent=new Date().getFullYear();
-renderHome();renderCategoriesPage();renderLibrary();renderIssues();renderAuthors();renderQuestions();renderArticleDetail();
+function renderSavedPage(){const el=$('#savedArticles');if(!el)return;const items=ARTICLES.filter(a=>saved.includes(a.id));const count=$('#savedCount');if(count)count.textContent=String(items.length).padStart(2,'0');const clear=$('#clearSaved');if(clear)clear.hidden=items.length===0;el.innerHTML=items.length?items.map((a,i)=>articleCard(a,i,'library')).join():'<div class="saved-empty"><span class="saved-empty-mark">ت</span><h3>এখনো কোনো প্রবন্ধ সংরক্ষণ করা হয়নি</h3><p>পরে পড়ার জন্য পছন্দের প্রবন্ধের বুকমার্ক চিহ্নে চাপ দিন।</p><a class="btn btn-dark" href="./library.html">প্রবন্ধ খুঁজুন</a></div>';}
+renderHome();renderCategoriesPage();renderLibrary();renderIssues();renderAuthors();renderQuestions();renderArticleDetail();renderSavedPage();
