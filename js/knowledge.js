@@ -20,6 +20,10 @@ function renderDua(){
  const rows=DUAS.filter(x=>(cat==='all'||x.category===cat)&&(x.title+' '+x.arabic+' '+x.pronunciation+' '+x.meaning).toLowerCase().includes(q));
  root.innerHTML=rows.length?rows.map(x=>'<article class="knowledge-card"><span class="article-tag">'+(x.category==='quran'?'কুরআনি দোয়া':'দৈনন্দিন দোয়া')+'</span>'+status(x.status)+'<h2>'+esc(x.title)+'</h2><p class="arabic" lang="ar" dir="rtl">'+esc(x.arabic)+'</p><p class="pronunciation"><b>উচ্চারণ:</b> '+esc(x.pronunciation)+'</p><p><b>অর্থ:</b> '+esc(x.meaning)+'</p><p class="source-line"><b>সূত্র:</b> '+esc(x.source)+'</p><div class="knowledge-actions"><button type="button" data-copy="'+esc(x.arabic)+'">আরবি কপি</button><button type="button" data-copy="'+esc(x.meaning)+'">অর্থ কপি</button><a href="./dua-details.html?id='+encodeURIComponent(x.id)+'">বিস্তারিত</a><button type="button" data-kbookmark="dua" data-id="'+esc(x.id)+'">সংরক্ষণ</button></div></article>').join(''):'<div class="knowledge-empty">কোনো দোয়া পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>';
 }
+function renderHomeKnowledge(){
+ const mr=document.getElementById('homeMasalaFeature');if(mr)mr.innerHTML=MASALA.slice(0,2).map(x=>'<article class="knowledge-card"><span class="article-tag">'+esc(x.category)+'</span>'+status(x.status)+'<h3>'+esc(x.title)+'</h3><p>'+esc(x.answer)+'</p><p class="source-line">'+esc(x.references)+'</p><div class="knowledge-actions"><a href="./masala-details.html?id='+encodeURIComponent(x.id)+'">বিস্তারিত পড়ুন</a></div></article>').join('');
+ const dr=document.getElementById('homeDuaFeature');if(dr)dr.innerHTML=DUAS.slice(0,2).map(x=>'<article class="knowledge-card"><span class="article-tag">কুরআনি দোয়া</span>'+status(x.status)+'<h3>'+esc(x.title)+'</h3><p class="arabic" lang="ar" dir="rtl">'+esc(x.arabic)+'</p><p><b>উচ্চারণ:</b> '+esc(x.pronunciation)+'</p><p><b>অর্থ:</b> '+esc(x.meaning)+'</p><p class="source-line">'+esc(x.source)+'</p><div class="knowledge-actions"><button type="button" data-copy="'+esc(x.arabic)+'">আরবি কপি</button><a href="./dua-details.html?id='+encodeURIComponent(x.id)+'">বিস্তারিত</a></div></article>').join('');
+}
 function renderDetail(){
  const p=new URLSearchParams(location.search),id=p.get('id');
  const duaRoot=document.getElementById('duaDetail'),masalaRoot=document.getElementById('masalaDetail');
@@ -35,5 +39,6 @@ document.getElementById('duaSearch')?.addEventListener('input',renderDua);
 document.getElementById('duaCategory')?.addEventListener('change',renderDua);
 document.getElementById('masalaSearch')?.addEventListener('input',renderMasala);
 document.getElementById('masalaCategory')?.addEventListener('change',renderMasala);
-renderDua();renderMasala();renderDetail();
+const newsletter=document.getElementById('newsletterForm');newsletter?.addEventListener('submit',e=>{e.preventDefault();const feedback=document.getElementById('newsletterFeedback');if(feedback)feedback.textContent='ধন্যবাদ। এটি শুধু ডেমো—আপনার ইমেইল সাবস্ক্রাইব বা কোথাও সংরক্ষণ করা হয়নি। বাস্তব সাবস্ক্রিপশনের জন্য backend integration প্রয়োজন।';newsletter.reset();});
+renderDua();renderMasala();renderDetail();renderHomeKnowledge();
 })();
