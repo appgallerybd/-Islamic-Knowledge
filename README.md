@@ -19,3 +19,15 @@ Responsive desktop/tablet/mobile layouts, category cards, featured articles, art
 
 ## সম্পাদকীয় সতর্কতা
 বর্তমান নিবন্ধগুলো ডেমো কনটেন্ট। প্রকাশের আগে হাদিসের আরবি মূল পাঠ, নির্ভরযোগ্য সূত্র, তাহকিক এবং যোগ্য আলেমের পর্যালোচনা যুক্ত করতে হবে। ডেমো লেখা ফতোয়া নয়।
+
+
+## Editorial structure (research-informed)
+The information architecture takes inspiration from established Bengali Islamic magazine patterns: monthly issue archives, editorial sections, thematic topics, author listings, reader questions, and an editorial policy. This is an original implementation and visual identity; it does not copy AlKawsar's branding or articles.
+
+### Additional pages
+- `issues.html` — issue/archive landing page (sample entries; real publications not yet linked)
+- `authors.html` — author directory structure (placeholder profiles pending verified data)
+- `questions.html` — reader question categories and responsible fatwa guidance
+
+### Content integrity
+Sample article copy and archive entries are explicitly placeholders. Do not publish them as verified fatwas, hadith research, or actual magazine issues. Add verified Arabic source text, takhrij, bibliographic references, named reviewer, publication date and correction history before publication.
