@@ -244,3 +244,5 @@ svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-wi
 .saved-empty h3{font-size:18px;margin:13px 0 4px}.saved-empty p{font-size:12px;color:var(--muted);max-width:380px;margin:0 0 16px}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c7a66b88;outline-offset:3px}
 @media(max-width:620px){.header-saved{width:37px;height:37px}.saved-toolbar{align-items:flex-start}.saved-toolbar .btn{font-size:11px;padding:8px 11px}}
+
+.saved-toolbar .btn-ghost{color:var(--green);border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:8px 14px}.saved-toolbar .btn-ghost:hover{border-color:var(--gold);background:var(--soft)}.header-saved[aria-current="page"]{border-color:var(--gold);background:var(--soft);color:var(--green)}
