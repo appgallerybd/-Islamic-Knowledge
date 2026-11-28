@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://appgallerybd.github.io/-Islamic-Knowledge/sitemap.xml
