@@ -1,0 +1,50 @@
+import { useMemo, useState } from 'react';
+import { BookOpen, Bookmark, Search, Menu, X, Moon, Sun, ArrowUpRight, ChevronRight, BookMarked, Feather, Landmark, ScrollText, HeartHandshake, Library, ShieldCheck } from 'lucide-react';
+
+const categories = [
+  {id:'all',name:'সকল বিষয়',icon:Library,desc:'সব ধরনের ইসলামী জ্ঞান'},
+  {id:'quran',name:'আল-কুরআন',icon:BookOpen,desc:'তাফসির ও কুরআন শিক্ষা'},
+  {id:'hadith',name:'হাদিস',icon:ScrollText,desc:'হাদিস ও সুন্নাহ'},
+  {id:'aqidah',name:'আকিদা',icon:ShieldCheck,desc:'বিশ্বাস ও মৌলিক শিক্ষা'},
+  {id:'fiqh',name:'ফিকহ',icon:Landmark,desc:'ইবাদত ও দৈনন্দিন মাসআলা'},
+  {id:'seerah',name:'সীরাত',icon:Feather,desc:'নবীজির জীবন ও আদর্শ'},
+  {id:'history',name:'ইসলামী ইতিহাস',icon:BookMarked,desc:'মুসলিম ঐতিহ্য ও মনীষী'}
+];
+const articles = [
+ {id:1,category:'quran',tag:'কুরআন',title:'কুরআন তিলাওয়াতের আদব ও গুরুত্ব',excerpt:'পবিত্র কুরআন তিলাওয়াত মুমিনের জীবনের এক মহৎ ইবাদত। শুদ্ধ উচ্চারণ, মনোযোগ ও বিনয়ের সঙ্গে তিলাওয়াতের কিছু গুরুত্বপূর্ণ আদব জেনে নিন।',time:'৬ মিনিট',date:'শিক্ষামূলক নিবন্ধ'},
+ {id:2,category:'hadith',tag:'হাদিস',title:'নিয়তের গুরুত্ব: আমলের প্রাণ',excerpt:'ইসলামে আমলের গ্রহণযোগ্যতার ক্ষেত্রে নিয়তের গুরুত্ব অপরিসীম। নিয়ত মানুষের কাজকে ইবাদতে রূপ দিতে পারে।',time:'৫ মিনিট',date:'হাদিস আলোচনা'},
+ {id:3,category:'fiqh',tag:'ফিকহ',title:'সালাতের প্রস্তুতি ও পবিত্রতা',excerpt:'নামাজের আগে পবিত্রতা অর্জন, পোশাক ও স্থান পরিচ্ছন্ন রাখা এবং সময়ের প্রতি যত্নবান হওয়ার প্রয়োজনীয় আলোচনা।',time:'৮ মিনিট',date:'ইবাদত শিক্ষা'},
+ {id:4,category:'aqidah',tag:'আকিদা',title:'ঈমানের মৌলিক বিষয়সমূহ',excerpt:'ঈমানের ছয়টি মৌলিক বিষয় একজন মুসলিমের বিশ্বাসের ভিত্তি। সংক্ষিপ্ত পরিচয় ও তাৎপর্য তুলে ধরা হলো।',time:'৭ মিনিট',date:'বিশ্বাস ও জীবন'},
+ {id:5,category:'seerah',tag:'সীরাত',title:'রাসূলুল্লাহ ﷺ-এর উত্তম চরিত্র',excerpt:'সত্যবাদিতা, আমানতদারি, দয়া ও ক্ষমাশীলতা—নবীজির চরিত্র থেকে আমাদের দৈনন্দিন জীবনের শিক্ষা।',time:'৯ মিনিট',date:'নবীজির আদর্শ'},
+ {id:6,category:'history',tag:'ইতিহাস',title:'ইসলামী জ্ঞানচর্চার সোনালি ঐতিহ্য',excerpt:'মুসলিম মনীষীদের জ্ঞানসাধনা, গ্রন্থ রচনা ও শিক্ষাপ্রতিষ্ঠান গড়ে তোলার সংক্ষিপ্ত ইতিহাস।',time:'১০ মিনিট',date:'ঐতিহ্য ও সভ্যতা'}
+];
+
+function App(){
+ const [active,setActive]=useState('all');
+ const [query,setQuery]=useState('');
+ const [dark,setDark]=useState(false);
+ const [menu,setMenu]=useState(false);
+ const [saved,setSaved]=useState([]);
+ const [article,setArticle]=useState(null);
+ const filtered=useMemo(()=>articles.filter(a=>(active==='all'||a.category===active)&&((a.title+' '+a.excerpt+' '+a.tag).toLowerCase().includes(query.toLowerCase()))),[active,query]);
+ const toggleSave=id=>setSaved(s=>s.includes(id)?s.filter(x=>x!==id):[...s,id]);
+ const go=id=>{setActive(id);setArticle(null);setMenu(false);document.getElementById('library')?.scrollIntoView({behavior:'smooth'});};
+ return <div className={dark?'app dark':'app'}>
+  <header className="header"><div className="nav-wrap">
+   <a className="brand" href="#" onClick={()=>setArticle(null)}><span className="brand-mark"><BookOpen size={23}/></span><span><b>ইসলামিক জ্ঞান</b><small>জ্ঞান • আমল • আত্মশুদ্ধি</small></span></a>
+   <nav className={menu?'nav open':'nav'}><a href="#home" onClick={()=>setMenu(false)}>হোম</a><a href="#library" onClick={()=>setMenu(false)}>জ্ঞানভান্ডার</a><a href="#about" onClick={()=>setMenu(false)}>আমাদের সম্পর্কে</a><a href="#principles" onClick={()=>setMenu(false)}>নীতিমালা</a></nav>
+   <div className="nav-actions"><button className="icon-btn" aria-label="থিম পরিবর্তন" onClick={()=>setDark(!dark)}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button><button className="menu-btn" aria-label="মেনু" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>
+  </div></header>
+  <main>
+   {!article?<><section className="hero" id="home"><div className="hero-pattern"></div><div className="hero-inner"><div className="hero-copy"><span className="eyebrow"><span className="pulse"></span> বিশুদ্ধ জ্ঞানচর্চার একটি প্রয়াস</span><h1>জ্ঞান অর্জন হোক<br/><em>জীবনের আলোকবর্তিকা</em></h1><p>আল-কুরআন ও সহিহ সুন্নাহর আলোকে ইসলামের মৌলিক জ্ঞান জানুন, বুঝুন এবং জীবনে বাস্তবায়নের চেষ্টা করুন।</p><div className="hero-buttons"><a className="primary-btn" href="#library">জ্ঞানভান্ডার ঘুরে দেখুন <ArrowUpRight size={17}/></a><a className="text-btn" href="#about">আমাদের লক্ষ্য <ChevronRight size={17}/></a></div><div className="hero-note"><ShieldCheck size={17}/> তথ্য যাচাই ও নির্ভরযোগ্য সূত্রকে অগ্রাধিকার</div></div><div className="hero-art"><div className="art-orbit orbit-one"></div><div className="art-orbit orbit-two"></div><div className="book-illustration"><div className="book-cover"><div className="cover-frame"><span>﷽</span><i></i><b>الْقُرْآنُ الْكَرِيمُ</b><small>আলোর পথের দিশা</small></div></div><div className="book-pages"></div></div><div className="floating-note"><BookOpen size={17}/><span><b>পড়ুন ও শিখুন</b><small>প্রতিদিন নতুন কিছু</small></span></div></div></div><div className="hero-bottom"><span>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span><span>ইলম • আমল • আখলাক</span></div></section>
+   <section className="category-section"><div className="section-heading"><div><span className="kicker">বিষয়ভিত্তিক পাঠ</span><h2>জ্ঞানচর্চার বিভাগসমূহ</h2></div><p>আপনার পছন্দের বিষয় নির্বাচন করে পড়া শুরু করুন।</p></div><div className="category-grid">{categories.filter(c=>c.id!=='all').map(c=><button className={'category-card '+(active===c.id?'selected':'')} key={c.id} onClick={()=>go(c.id)}><span className="category-icon"><c.icon size={22}/></span><b>{c.name}</b><small>{c.desc}</small><ChevronRight className="cat-arrow" size={17}/></button>)}</div></section>
+   <section className="library-section" id="library"><div className="section-heading library-heading"><div><span className="kicker">পাঠাগার</span><h2>ইসলামী জ্ঞানভান্ডার</h2><p>নির্বাচিত বিষয় ও প্রবন্ধ থেকে জ্ঞান আহরণ করুন।</p></div><div className="search-box"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="বিষয় বা প্রবন্ধ খুঁজুন..." aria-label="প্রবন্ধ খুঁজুন"/></div></div><div className="filter-row">{categories.map(c=><button key={c.id} className={active===c.id?'filter active':'filter'} onClick={()=>setActive(c.id)}>{c.name}</button>)}</div><div className="article-grid">{filtered.map(a=><article className="article-card" key={a.id}><div className="article-top"><span className="article-tag">{a.tag}</span><button className={'save-btn '+(saved.includes(a.id)?'saved':'')} aria-label="সংরক্ষণ করুন" onClick={()=>toggleSave(a.id)}><Bookmark size={18} fill={saved.includes(a.id)?'currentColor':'none'}/></button></div><div className="article-icon"><BookOpen size={25}/></div><h3>{a.title}</h3><p>{a.excerpt}</p><div className="article-footer"><span>{a.date} · {a.time} পাঠ</span><button onClick={()=>setArticle(a)}>বিস্তারিত পড়ুন <ArrowUpRight size={15}/></button></div></article>)}</div>{filtered.length===0&&<div className="empty">এই অনুসন্ধানে কোনো প্রবন্ধ পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজে দেখুন।</div>}</section>
+   <section className="quote-section"><div className="quote-mark">“</div><p>যে ব্যক্তি জ্ঞান অর্জনের উদ্দেশ্যে কোনো পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।</p><span>সহিহ মুসলিম, হাদিস ২৬৯৯</span><small>অনুবাদ ভাবার্থ; প্রকাশের আগে নির্ভরযোগ্য হাদিস সংস্করণের সঙ্গে মিলিয়ে নিন।</small></section>
+   <section className="about-section" id="about"><div className="about-symbol"><HeartHandshake size={34}/></div><div><span className="kicker">আমাদের সম্পর্কে</span><h2>ইলমের আলো ছড়িয়ে দেওয়াই আমাদের প্রত্যয়</h2><p>ইসলামিক জ্ঞান একটি শিক্ষামূলক উদ্যোগ। কুরআন, সুন্নাহ এবং স্বীকৃত ইসলামী জ্ঞানধারার আলোকে পাঠকের কাছে প্রাথমিক ও উপকারী জ্ঞান সহজ ভাষায় উপস্থাপন করাই আমাদের লক্ষ্য।</p><a href="#principles">আমাদের নীতিমালা জানুন <ArrowUpRight size={16}/></a></div></section>
+   <section className="principles" id="principles"><div className="section-heading"><div><span className="kicker">বিশ্বাসযোগ্যতার অঙ্গীকার</span><h2>জ্ঞান পরিবেশনে আমাদের নীতি</h2></div></div><div className="principle-grid"><div><ShieldCheck/><b>সূত্রনির্ভরতা</b><p>কুরআন, হাদিস ও স্বীকৃত গ্রন্থের সূত্র উল্লেখে সচেষ্ট থাকা।</p></div><div><BookMarked/><b>যাচাই ও পর্যালোচনা</b><p>বিশেষত ফিকহি মাসআলা ও হাদিস প্রকাশের আগে যোগ্য আলেমের যাচাই প্রয়োজন।</p></div><div><HeartHandshake/><b>শিক্ষামূলক উদ্দেশ্য</b><p>শালীনতা, ভারসাম্য ও পারস্পরিক সম্মান বজায় রেখে জ্ঞানচর্চা।</p></div></div></section>
+   </>:<section className="reading"><button className="back-btn" onClick={()=>setArticle(null)}>← জ্ঞানভান্ডারে ফিরে যান</button><span className="kicker">{article.tag}</span><h1>{article.title}</h1><p className="reading-meta">{article.date} · {article.time} পাঠ</p><p className="reading-lead">{article.excerpt}</p><div className="reading-content"><h3>ভূমিকা</h3><p>ইসলামী জ্ঞান অর্জন একজন মুসলিমের জীবনে গুরুত্বপূর্ণ দায়িত্ব। কোনো বিষয় জানার পাশাপাশি তার নির্ভরযোগ্য দলিল ও সঠিক ব্যাখ্যা বোঝাও জরুরি।</p><h3>করণীয়</h3><p>বিশ্বস্ত আলেম ও নির্ভরযোগ্য গ্রন্থের সাহায্যে বিষয়টি অধ্যয়ন করুন। মতভেদপূর্ণ বিষয়ে তাড়াহুড়া করে সিদ্ধান্ত না নিয়ে যোগ্য আলেমের পরামর্শ নিন।</p><div className="notice">এই ওয়েবসাইটের নমুনা প্রবন্ধটি প্রাথমিক শিক্ষামূলক কাঠামো। এটি ফতোয়া বা চূড়ান্ত শরয়ি সিদ্ধান্ত নয়। প্রকাশের আগে বিষয়ভিত্তিক দলিল, আরবি মূল পাঠ ও সূত্র যোগ করে বিশেষজ্ঞের মাধ্যমে যাচাই করা আবশ্যক।</div></div></section>}
+  </main>
+  <footer className="footer"><div className="footer-main"><div className="brand footer-brand"><span className="brand-mark"><BookOpen size={22}/></span><span><b>ইসলামিক জ্ঞান</b><small>জ্ঞান • আমল • আত্মশুদ্ধি</small></span></div><p>কুরআন ও সুন্নাহর আলোকে জ্ঞানচর্চার একটি শিক্ষামূলক প্রয়াস।</p><div className="footer-links"><a href="#home">হোম</a><a href="#library">জ্ঞানভান্ডার</a><a href="#about">আমাদের সম্পর্কে</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ইসলামিক জ্ঞান। সর্বস্বত্ব সংরক্ষিত।</span><span>সঠিক জ্ঞান, সুন্দর জীবন।</span></div></footer>
+ </div>
+}
+export default App;
