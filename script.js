@@ -49,9 +49,11 @@ const ISSUES=[
  {title:'আত্মশুদ্ধি ও আখলাক',label:'বিশেষ পাঠসংকলন ০৪',mark:'تزكية',desc:'ইখলাস, চরিত্র ও আত্মগঠনের নির্বাচিত আলোচনা।'}
 ];
 const $=s=>document.querySelector(s);
+function storageGet(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)??'null');return value??fallback;}catch(_){return fallback;}}
+function storageSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){return false;}}
 let activeCategory=new URLSearchParams(location.search).get('cat')||'all';
 let searchTerm='';
-let saved=[];try{saved=JSON.parse(localStorage.getItem('tazkiyah-saved')||'[]');if(!Array.isArray(saved))saved=[];}catch(error){saved=[];}
+let saved=storageGet('tazkiyah-saved',[]);if(!Array.isArray(saved))saved=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function articleCard(a,i,variant='feature'){
  return '<article class="'+(variant==='feature'?'feature-card':'library-card')+'"><div class="card-topline"><span class="article-tag">'+esc(a.category)+'</span><button class="save-button '+(saved.includes(a.id)?'saved':'')+'" data-save="'+esc(a.id)+'" aria-label="সংরক্ষণ">'+(saved.includes(a.id)?'▣':'▢')+'</button></div><span class="card-index">'+String(i+1).padStart(2,'0')+'</span><h3><a href="./article.html?id='+encodeURIComponent(a.id)+'">'+esc(a.title)+'</a></h3><p>'+esc(a.excerpt)+'</p><div class="card-meta"><span>'+esc(a.reading)+' পাঠ</span><a href="./article.html?id='+encodeURIComponent(a.id)+'">বিস্তারিত পড়ুন ←</a></div></article>';
@@ -93,9 +95,9 @@ function renderArticleDetail(){
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-category]'),s=e.target.closest('[data-save]'),modalClose=e.target.closest('[data-modal-close]');
  if(c){activeCategory=c.dataset.category;renderLibrary();}
- if(s){const id=s.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('tazkiyah-saved',JSON.stringify(saved));renderHome();renderLibrary();renderSavedPage();renderArticleDetail();}
+ if(s){const id=s.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];storageSet('tazkiyah-saved',saved);renderHome();renderLibrary();renderSavedPage();renderArticleDetail();}
  if(modalClose)closeArticleModal();
- const clearSaved=e.target.closest('[data-clear-saved]');if(clearSaved){saved=[];localStorage.setItem('tazkiyah-saved','[]');renderSavedPage();renderHome();renderLibrary();renderArticleDetail();}
+ const clearSaved=e.target.closest('[data-clear-saved]');if(clearSaved){saved=[];storageSet('tazkiyah-saved',[]);renderSavedPage();renderHome();renderLibrary();renderArticleDetail();}
 });
 function openArticleModal(id){
  const a=ARTICLES.find(x=>x.id===id),m=$('#articleModal');if(!a||!m)return;
@@ -107,14 +109,16 @@ function closeArticleModal(){const m=$('#articleModal');if(m){m.classList.remove
 const themeToggle=$('#themeToggle');
 if(themeToggle){
  const paint=()=>{const dark=document.body.classList.contains('dark');themeToggle.innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"></path></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>';};
- themeToggle.addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('tazkiyah-theme',document.body.classList.contains('dark')?'dark':'light');paint();});
- if(localStorage.getItem('tazkiyah-theme')==='dark')document.body.classList.add('dark');paint();
+ themeToggle.addEventListener('click',()=>{document.body.classList.toggle('dark');storageSet('tazkiyah-theme',document.body.classList.contains('dark')?'dark':'light');paint();});
+ if(storageGet('tazkiyah-theme','light')==='dark')document.body.classList.add('dark');paint();
 }
 const menuToggle=$('#menuToggle'),primaryNav=$('#primaryNav');
-if(menuToggle&&primaryNav){menuToggle.addEventListener('click',()=>{primaryNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',primaryNav.classList.contains('open')?'true':'false');});primaryNav.addEventListener('click',e=>{if(e.target.closest('a')){primaryNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}});const current=primaryNav.querySelector('[data-page="'+document.body.dataset.page+'"]');if(current){current.classList.add('current');current.setAttribute('aria-current','page');}const savedLink=document.querySelector('.header-saved');if(savedLink&&document.body.dataset.page==='saved')savedLink.setAttribute('aria-current','page');}
+if(menuToggle&&primaryNav){menuToggle.addEventListener('click',()=>{primaryNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',primaryNav.classList.contains('open')?'true':'false');});primaryNav.addEventListener('click',e=>{if(e.target.closest('a')){primaryNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}});const pageKey=({library:'articles',article:'articles'})[document.body.dataset.page]||document.body.dataset.page;const current=primaryNav.querySelector('[data-page="'+pageKey+'"]');if(current){current.classList.add('current');current.setAttribute('aria-current','page');}const savedLink=document.querySelector('.header-saved');if(savedLink&&document.body.dataset.page==='saved')savedLink.setAttribute('aria-current','page');}
 const articleSearch=$('#articleSearch');if(articleSearch)articleSearch.addEventListener('input',e=>{searchTerm=e.target.value;renderLibrary();});
 const modalClose=$('#modalClose');if(modalClose)modalClose.addEventListener('click',closeArticleModal);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArticleModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeArticleModal();if(primaryNav?.classList.contains('open')){primaryNav.classList.remove('open');menuToggle?.setAttribute('aria-expanded','false');menuToggle?.focus();}}});
+const questionSearch=$('#questionSearch');if(questionSearch)questionSearch.addEventListener('input',renderQuestions);
+const questionForm=$('#questionForm');if(questionForm)questionForm.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(questionForm);const feedback=$('#questionFeedback');const title=String(d.get('title')||'').trim(),details=String(d.get('details')||'').trim(),category=String(d.get('category')||'').trim();if(!category||title.length<5||details.length<20||details.length>3000||!d.get('consent')){if(feedback)feedback.textContent='অনুগ্রহ করে বিভাগ, কমপক্ষে ৫ অক্ষরের শিরোনাম, কমপক্ষে ২০ অক্ষরের বিস্তারিত এবং সম্মতি পূরণ করুন।';return;}if(feedback)feedback.textContent='ফর্মের তথ্য যাচাই হয়েছে। এটি ডেমো মাত্র—আপনার প্রশ্ন সার্ভারে পাঠানো বা সংরক্ষণ করা হয়নি। ব্যাকএন্ড সংযোগের পর জমা দেওয়া চালু হবে।';questionForm.reset();});
 const contactForm=$('#contactForm');if(contactForm)contactForm.addEventListener('submit',e=>{e.preventDefault();$('#formFeedback').textContent='এটি প্রদর্শনী ফর্ম—বার্তা পাঠানো হয়নি। বাস্তব ইমেইল/সার্ভার সংযোগ প্রয়োজন।';});
 const year=$('#currentYear');if(year)year.textContent=new Date().getFullYear();
 function renderSavedPage(){const el=$('#savedArticles');if(!el)return;const items=ARTICLES.filter(a=>saved.includes(a.id));const count=$('#savedCount');if(count)count.textContent=String(items.length).padStart(2,'0');const clear=$('#clearSaved');if(clear)clear.hidden=items.length===0;el.innerHTML=items.length?items.map((a,i)=>articleCard(a,i,'library')).join():'<div class="saved-empty"><span class="saved-empty-mark">ت</span><h3>এখনো কোনো প্রবন্ধ সংরক্ষণ করা হয়নি</h3><p>পরে পড়ার জন্য পছন্দের প্রবন্ধের বুকমার্ক চিহ্নে চাপ দিন।</p><a class="btn btn-dark" href="./library.html">প্রবন্ধ খুঁজুন</a></div>';}
